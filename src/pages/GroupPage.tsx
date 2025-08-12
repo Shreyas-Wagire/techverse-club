@@ -21,11 +21,9 @@ import {
     Clock,
     Bookmark,
     Share2,
-    Heart,
     Code2,
     Users2,
     MessageSquare,
-    FileText,
     Rocket
 } from 'lucide-react';
 
@@ -317,7 +315,7 @@ const GroupPage: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.8 }}
                         >
-                            {Object.entries(group.stats).slice(0, 3).map(([key, value], index) => (
+                            {Object.entries(group.stats).slice(0, 3).map(([key, value]) => (
                                 <div key={key} className="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full border border-white/30">
                                     <span className="text-gray-700 dark:text-white font-medium text-sm">
                                         {key.replace(/([A-Z])/g, ' $1')}: {value}
@@ -337,7 +335,7 @@ const GroupPage: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                    {Object.entries(group.stats).map(([key, value], index) => (
+                    {Object.entries(group.stats).map(([key, value]) => (
                         <motion.div 
                             key={key} 
                             className="group relative"

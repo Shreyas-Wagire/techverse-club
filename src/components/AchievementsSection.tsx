@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Trophy, Award, Star, Target, Zap, Crown, Calendar, Users, Rocket, Code2, Lightbulb, TrendingUp, Users2, BookOpen, Globe } from 'lucide-react';
+import { Star, Users, BookOpen, Globe, TrendingUp, Users2, Calendar, Code2, Trophy, Rocket, Lightbulb } from 'lucide-react';
 
 const AchievementsSection: React.FC = () => {
     const ref = useRef(null);

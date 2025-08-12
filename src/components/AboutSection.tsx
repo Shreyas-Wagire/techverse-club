@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Target, Heart, Lightbulb, Rocket, Code2, Users, BookOpen, Globe, ArrowRight, Star, Zap, TrendingUp } from 'lucide-react';
+import { Target, Heart, Lightbulb, Rocket, Code2, Users, BookOpen, Globe, ArrowRight, Star, TrendingUp } from 'lucide-react';
 
 const AboutSection: React.FC = () => {
     const ref = useRef(null);

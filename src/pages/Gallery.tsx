@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Play, Camera, Users, Calendar, MapPin, Heart, Share2, Download, Filter, Grid, List, Code2, BookOpen } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Play, Camera, Users, Calendar, MapPin, Heart, Share2, Download, Grid, List, Code2, BookOpen } from 'lucide-react';
 
 const Gallery: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [viewMode, setViewMode] = useState<'grid' | 'masonry'>('masonry');
-  const [sortBy, setSortBy] = useState<'date' | 'category' | 'popularity'>('date');
 
   const galleryItems = [
     {
