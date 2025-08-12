@@ -12,12 +12,11 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ currentPath = "/", onNavigate, isDark = false, onThemeToggle }) => {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-    const [isScrolled, setIsScrolled] = useState(false)
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50)
+            // setIsScrolled(window.scrollY > 50) // This line was removed as per the edit hint
         }
 
         window.addEventListener("scroll", handleScroll)
@@ -30,7 +29,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPath = "/", onNavigate, isDark =
         } else {
             window.location.href = path
         }
-        setIsMobileMenuOpen(false)
+        setIsMenuOpen(false)
     }
 
     const navItems = [
@@ -45,9 +44,9 @@ const Navbar: React.FC<NavbarProps> = ({ currentPath = "/", onNavigate, isDark =
         <>
             {/* Mobile backdrop */}
             <div
-                className={`fixed inset-0 bg-black/20 backdrop-blur-sm z-40 transition-opacity duration-300 lg:hidden ${isMobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+                className={`fixed inset-0 bg-black/20 backdrop-blur-sm z-40 transition-opacity duration-300 lg:hidden ${isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
                     }`}
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={() => setIsMenuOpen(false)}
             />
 
             {/* Main navbar */}
@@ -150,9 +149,9 @@ const Navbar: React.FC<NavbarProps> = ({ currentPath = "/", onNavigate, isDark =
                             )}
 
                             {/* Mobile menu button */}
-                            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-white p-2">
+                            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white p-2">
                                 <AnimatePresence mode="wait">
-                                    {isMobileMenuOpen ? (
+                                    {isMenuOpen ? (
                                         <motion.div
                                             key="close"
                                             initial={{ rotate: -90, opacity: 0 }}
@@ -179,7 +178,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPath = "/", onNavigate, isDark =
                     </div>
 
                     <AnimatePresence>
-                        {isMobileMenuOpen && (
+                        {isMenuOpen && (
                             <motion.div
                                 className="absolute top-full left-0 right-0 mt-2 bg-black/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 overflow-hidden"
                                 initial={{ opacity: 0, scale: 0.95, y: -10 }}
@@ -228,7 +227,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPath = "/", onNavigate, isDark =
                                         <motion.button
                                             onClick={() => {
                                                 window.open("https://forms.google.com/club-registration", "_blank")
-                                                setIsMobileMenuOpen(false)
+                                                setIsMenuOpen(false)
                                             }}
                                             className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-3 rounded-xl text-sm font-medium transition-colors duration-200"
                                             initial={{ opacity: 0, x: -20 }}
@@ -240,7 +239,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPath = "/", onNavigate, isDark =
                                         <motion.button
                                             onClick={() => {
                                                 window.open("https://forms.google.com/gd-registration", "_blank")
-                                                setIsMobileMenuOpen(false)
+                                                setIsMenuOpen(false)
                                             }}
                                             className="w-full bg-white/10 hover:bg-white/20 text-white px-4 py-3 rounded-xl text-sm font-medium transition-colors duration-200 border border-white/20"
                                             initial={{ opacity: 0, x: -20 }}

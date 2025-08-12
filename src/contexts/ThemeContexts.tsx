@@ -1,19 +1,7 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-
-interface ThemeContextType {
-    isDark: boolean;
-    toggleTheme: () => void;
-}
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-export const useTheme = () => {
-    const context = useContext(ThemeContext);
-    if (!context) {
-        throw new Error('useTheme must be used within a ThemeProvider');
-    }
-    return context;
-};
+import { useState, useEffect } from 'react';
+import type { ReactNode } from 'react';
+import { THEME_STORAGE_KEY, DEFAULT_THEME } from '../constants/theme';
+import { ThemeContext } from './ThemeContext';
 
 interface ThemeProviderProps {
     children: ReactNode;
@@ -24,11 +12,11 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
             if (savedTheme) {
-                setIsDark(savedTheme === 'dark');
+                setIsDark(savedTheme === DEFAULT_THEME);
             } else {
                 setIsDark(prefersDark);
             }
@@ -38,10 +26,10 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     useEffect(() => {
         if (isDark) {
             document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
+            localStorage.setItem(THEME_STORAGE_KEY, DEFAULT_THEME);
         } else {
             document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
+            localStorage.setItem(THEME_STORAGE_KEY, 'light');
         }
     }, [isDark]);
 

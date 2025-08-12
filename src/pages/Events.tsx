@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, Clock, Users, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -7,72 +7,72 @@ const Events: React.FC = () => {
     const [currentMonth, setCurrentMonth] = useState(new Date());
 
     const events = [
-        // {
-        //     id: 1,
-        //     name: 'TechCrunch Disrupt Hackathon',
-        //     group: 'Hackathons',
-        //     date: '2025-02-15',
-        //     time: '09:00 AM',
-        //     location: 'Online',
-        //     attendees: 120,
-        //     color: 'from-orange-500 to-red-500',
-        //     bgColor: 'bg-orange-50 dark:bg-orange-900/20'
-        // },
-        // {
-        //     id: 2,
-        //     name: 'Weekly Contest #45',
-        //     group: 'DSA',
-        //     date: '2025-02-12',
-        //     time: '02:00 PM',
-        //     location: 'Online Platform',
-        //     attendees: 85,
-        //     color: 'from-blue-500 to-indigo-500',
-        //     bgColor: 'bg-blue-50 dark:bg-blue-900/20'
-        // },
-        // {
-        //     id: 3,
-        //     name: 'React Workshop Series',
-        //     group: 'Web Development',
-        //     date: '2025-02-18',
-        //     time: '10:00 AM',
-        //     location: 'Lab 3',
-        //     attendees: 60,
-        //     color: 'from-green-500 to-emerald-500',
-        //     bgColor: 'bg-green-50 dark:bg-green-900/20'
-        // },
-        // {
-        //     id: 4,
-        //     name: 'Weekly Discussion Round',
-        //     group: 'GD',
-        //     date: '2025-02-14',
-        //     time: '04:00 PM',
-        //     location: 'Conference Room',
-        //     attendees: 45,
-        //     color: 'from-purple-500 to-pink-500',
-        //     bgColor: 'bg-purple-50 dark:bg-purple-900/20'
-        // },
-        // {
-        //     id: 5,
-        //     name: 'Resource Curation Workshop',
-        //     group: 'Resource Group',
-        //     date: '2025-02-16',
-        //     time: '11:00 AM',
-        //     location: 'Library',
-        //     attendees: 30,
-        //     color: 'from-teal-500 to-cyan-500',
-        //     bgColor: 'bg-teal-50 dark:bg-teal-900/20'
-        // },
-        // {
-        //     id: 6,
-        //     name: 'Internal Winter Hack',
-        //     group: 'Hackathons',
-        //     date: '2025-02-28',
-        //     time: '09:00 AM',
-        //     location: 'Campus Lab',
-        //     attendees: 150,
-        //     color: 'from-orange-500 to-red-500',
-        //     bgColor: 'bg-orange-50 dark:bg-orange-900/20'
-        // }
+        {
+            id: 1,
+            name: 'TechCrunch Disrupt Hackathon',
+            group: 'Hackathons',
+            date: '2025-02-15',
+            time: '09:00 AM',
+            location: 'Online',
+            attendees: 120,
+            color: 'from-orange-500 to-red-500',
+            bgColor: 'bg-orange-50 dark:bg-orange-900/20'
+        },
+        {
+            id: 2,
+            name: 'Weekly Contest #45',
+            group: 'DSA',
+            date: '2025-02-12',
+            time: '02:00 PM',
+            location: 'Online Platform',
+            attendees: 85,
+            color: 'from-blue-500 to-indigo-500',
+            bgColor: 'bg-blue-50 dark:bg-blue-900/20'
+        },
+        {
+            id: 3,
+            name: 'React Workshop Series',
+            group: 'Web Development',
+            date: '2025-02-18',
+            time: '10:00 AM',
+            location: 'Lab 3',
+            attendees: 60,
+            color: 'from-green-500 to-emerald-500',
+            bgColor: 'bg-green-50 dark:bg-green-900/20'
+        },
+        {
+            id: 4,
+            name: 'Weekly Discussion Round',
+            group: 'GD',
+            date: '2025-02-14',
+            time: '04:00 PM',
+            location: 'Conference Room',
+            attendees: 45,
+            color: 'from-purple-500 to-pink-500',
+            bgColor: 'bg-purple-50 dark:bg-purple-900/20'
+        },
+        {
+            id: 5,
+            name: 'Resource Curation Workshop',
+            group: 'Resource Group',
+            date: '2025-02-16',
+            time: '11:00 AM',
+            location: 'Library',
+            attendees: 30,
+            color: 'from-teal-500 to-cyan-500',
+            bgColor: 'bg-teal-50 dark:bg-teal-900/20'
+        },
+        {
+            id: 6,
+            name: 'Internal Winter Hack',
+            group: 'Hackathons',
+            date: '2025-02-28',
+            time: '09:00 AM',
+            location: 'Campus Lab',
+            attendees: 150,
+            color: 'from-orange-500 to-red-500',
+            bgColor: 'bg-orange-50 dark:bg-orange-900/20'
+        }
     ];
 
     const filters = [
